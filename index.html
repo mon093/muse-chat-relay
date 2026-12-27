@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>チャットを開いています</title>
+<style>
+  body { font-family: sans-serif; text-align: center; padding: 3em 1em; color: #444; }
+  a { display: none; }
+</style>
+</head>
+<body>
+<p id="msg">チャットを開いています…</p>
+<p><a id="open" href="#">開かないときはここをタップ</a></p>
+<script>
+  (function () {
+    var id = location.hash.slice(1);
+    var ok = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
+    if (!ok) {
+      document.getElementById('msg').textContent = '行き先が指定されていません。';
+      return;
+    }
+    var url = 'hatch://thread/' + id;
+    var link = document.getElementById('open');
+    link.href = url;
+    link.style.display = 'inline';
+    setTimeout(function () { location.replace(url); }, 600);
+  })();
+</script>
+</body>
+</html>
